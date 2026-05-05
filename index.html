@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goodyear Tires - Autoplicity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 40px;
+            display: flex;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            padding: 12px 24px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff5722;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Product Image Section */
+        .product-images {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-images {
+            display: flex;
+            gap: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #0066cc;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Details Section */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .product-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .stars {
+            color: #ffa500;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .review-count {
+            color: #666;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+        }
+
+        .current-price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .original-price {
+            font-size: 20px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background-color: #ff5722;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .availability {
+            padding: 12px;
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #2e7d32;
+        }
+
+        .product-specs {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .spec-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: #222;
+            font-weight: 600;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #222;
+        }
+
+        .option-select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #ddd;
+            width: fit-content;
+            border-radius: 4px;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background-color: white;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            font-size: 14px;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #f57c00;
+        }
+
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #222;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background-color: #eeeeee;
+        }
+
+        /* Shipping Info */
+        .shipping-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .shipping-info-icon {
+            font-size: 16px;
+        }
+
+        .shipping-info-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* Tabs */
+        .tabs {
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 15px 0;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .tab-content ul {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .product-title {
+                font-size: 22px;
+            }
+
+            .current-price {
+                font-size: 28px;
+            }
+
+            .action-buttons {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Autoplicity</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for parts...">
+                <button>Search</button>
+            </div>
+            <div class="header-links">
+                <a href="#">About</a>
+                <a href="#">Track Order</a>
+                <a href="#">Contact</a>
+                <div class="cart-icon">
+                    🛒
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="#">Home</a> / <a href="#">Tires & Wheels</a> / <a href="#">Tires</a> / <span>Goodyear Tires</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Product Images -->
+        <div class="product-images">
+            <div class="main-image">
+                <img src="https://via.placeholder.com/500x500?text=Goodyear+Tire" alt="Goodyear Tire">
+            </div>
+            <div class="thumbnail-images">
+                <div class="thumbnail active" onclick="changeThumbnail(this)">
+                    <img src="https://via.placeholder.com/80x80?text=Tire+1" alt="Tire 1">
+                </div>
+                <div class="thumbnail" onclick="changeThumbnail(this)">
+                    <img src="https://via.placeholder.com/80x80?text=Tire+2" alt="Tire 2">
+                </div>
+                <div class="thumbnail" onclick="changeThumbnail(this)">
+                    <img src="https://via.placeholder.com/80x80?text=Tire+3" alt="Tire 3">
+                </div>
+                <div class="thumbnail" onclick="changeThumbnail(this)">
+                    <img src="https://via.placeholder.com/80x80?text=Tire+4" alt="Tire 4">
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="product-details">
+            <h1 class="product-title">Goodyear Assurance All-Season Tire</h1>
+
+            <div class="rating">
+                <div class="stars">★★★★★</div>
+                <span class="review-count">(842 reviews)</span>
+            </div>
+
+            <div class="price-section">
+                <span class="current-price">$129.99</span>
+                <span class="original-price">$179.99</span>
+                <span class="discount-badge">-28%</span>
+            </div>
+
+            <div class="availability">
+                ✓ In Stock - Free Shipping on Orders Over $50
+            </div>
+
+            <!-- Product Specifications -->
+            <div class="product-specs">
+                <div class="spec-row">
+                    <span class="spec-label">Product ID:</span>
+                    <span class="spec-value">12237833</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Brand:</span>
+                    <span class="spec-value">Goodyear</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Size:</span>
+                    <span class="spec-value">225/65R17</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Type:</span>
+                    <span class="spec-value">All-Season</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Warranty:</span>
+                    <span class="spec-value">65,000 Miles</span>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="options">
+                <div class="option-group">
+                    <label class="option-label">Size</label>
+                    <select class="option-select">
+                        <option>225/65R17</option>
+                        <option>225/60R18</option>
+                        <option>235/65R17</option>
+                        <option>245/65R17</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label class="option-label">Quantity</label>
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="decrementQty()">−</button>
+                        <input type="text" class="qty-input" id="quantity" value="1">
+                        <button class="qty-btn" onclick="incrementQty()">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="addToCart()">Add to Cart</button>
+                <button class="btn btn-secondary" onclick="addToWishlist()">♥ Add to Wishlist</button>
+            </div>
+
+            <!-- Shipping Info -->
+            <div class="shipping-info">
+                <div class="shipping-info-icon">🚚</div>
+                <div class="shipping-info-text">
+                    <strong>Free Shipping</strong>
+                    <span>Estimated Delivery: 1-2 Business Days</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="container" style="margin-top: 20px;">
+        <div class="tabs" style="grid-column: 1 / -1;">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab(event, 'description')">Description</button>
+                <button class="tab-btn" onclick="switchTab(event, 'features')">Features</button>
+                <button class="tab-btn" onclick="switchTab(event, 'reviews')">Customer Reviews</button>
+                <button class="tab-btn" onclick="switchTab(event, 'fitment')">Fitment Guide</button>
+            </div>
+
+            <div id="description" class="tab-content active">
+                <p>The Goodyear Assurance All-Season tire delivers year-round confidence with advanced grip technology and a comfortable ride. Engineered with our proprietary compound that provides excellent traction on wet and dry roads, these tires are built to last.</p>
+            </div>
+
+            <div id="features" class="tab-content">
+                <ul>
+                    <li>Advanced ComfortPlus Technology for a smooth, quiet ride</li>
+                    <li>Integrated strength system resists impacts and extends tire life</li>
+                    <li>All-season tread design for reliable traction in most conditions</li>
+                    <li>Available in multiple sizes to fit most vehicles</li>
+                    <li>Up to 65,000 miles limited warranty</li>
+                </ul>
+            </div>
+
+            <div id="reviews" class="tab-content">
+                <p><strong>★★★★★ 5/5 - John D.</strong><br>Great tires! Smooth ride and excellent handling. Highly recommended.</p>
+                <p style="margin-top: 15px;"><strong>★★★★ 4/5 - Sarah M.</strong><br>Good quality tires. Fast shipping and great customer service. Will order again.</p>
+            </div>
+
+            <div id="fitment" class="tab-content">
+                <p><strong>How to Choose the Right Size:</strong></p>
+                <ul>
+                    <li>Check your vehicle's door jamb or owner's manual for the correct tire size</li>
+                    <li>The tire size is displayed as: width/aspect ratio/diameter (e.g., 225/65R17)</li>
+                    <li>Don't exceed the original equipment tire size unless approved by the vehicle manufacturer</li>
+                    <li>Need help? Use our fitment tool or contact our experts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeThumbnail(element) {
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            const mainImage = document.querySelector('.main-image img');
+            mainImage.src = element.querySelector('img').src;
+        }
+
+        function incrementQty() {
+            const qty = document.getElementById('quantity');
+            qty.value = parseInt(qty.value) + 1;
+        }
+
+        function decrementQty() {
+            const qty = document.getElementById('quantity');
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        function addToCart() {
+            const qty = document.getElementById('quantity').value;
+            const cartCount = document.querySelector('.cart-count');
+            cartCount.textContent = parseInt(cartCount.textContent) + parseInt(qty);
+            alert(`Added ${qty} tire(s) to cart!`);
+        }
+
+        function addToWishlist() {
+            alert('Added to your Wishlist!');
+        }
+
+        function switchTab(event, tabName) {
+            event.preventDefault();
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
